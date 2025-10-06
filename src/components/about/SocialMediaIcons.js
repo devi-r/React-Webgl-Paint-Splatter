@@ -1,5 +1,5 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaDownload, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFilePdf, FaEnvelope } from "react-icons/fa";
 
 const socialMediaLinks = [
   {
@@ -26,8 +26,8 @@ const socialMediaLinks = [
   },
   {
     href: "/Devi_R_Senior_Frontend_Engineer_Resume.pdf",
-    icon: FaDownload,
-    label: "Download Resume",
+    icon: FaFilePdf,
+    label: "View Resume",
     color: "#ffffff",
     target: "_blank",
     rel: "noopener noreferrer",
