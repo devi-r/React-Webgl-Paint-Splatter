@@ -43,7 +43,7 @@ const WebGLPaintSplatter = () => {
     });
     rendererRef.current = renderer;
 
-    // FIX 1: Correctly handle device pixel ratio for high-DPI screens (like mobile)
+    // Correctly handle device pixel ratio for high-DPI screens (like mobile)
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     currentMount.appendChild(renderer.domElement);
@@ -58,14 +58,13 @@ const WebGLPaintSplatter = () => {
       props: new Float32Array(MAX_SPLATTERS * 3), // .x = startTime, .y = seed, .z = scale
     };
 
-    // FIX 1 (cont.): Get the actual drawing buffer size for the resolution uniform
     const initialResolution = new THREE.Vector2();
     renderer.getDrawingBufferSize(initialResolution);
 
     const uniforms = {
       u_time: { value: 0.0 },
       u_resolution: { value: initialResolution },
-      u_lifespan: { value: SPLATTER_LIFESPAN }, // CODE QUALITY: Pass lifespan as a uniform
+      u_lifespan: { value: SPLATTER_LIFESPAN },
       u_splatter_count: { value: 0 },
       u_centers: { value: splatterData.centers },
       u_colors: { value: splatterData.colors },
@@ -75,7 +74,6 @@ const WebGLPaintSplatter = () => {
     const geometry = new THREE.PlaneGeometry(2, 2);
     const vertexShader = `void main() { gl_Position = vec4(position, 1.0); }`;
 
-    // Updated fragment shader to use the u_lifespan uniform
     const fragmentShader = `
       uniform vec2 u_resolution;
       uniform float u_time;
@@ -199,7 +197,7 @@ const WebGLPaintSplatter = () => {
     const createRandomSplatter = () =>
       addSplatter(Math.random(), Math.random());
 
-    // FIX 2: Unified handler for both mouse clicks and touch taps
+    //Unified handler for both mouse clicks and touch taps
     const handleInteraction = (event) => {
       // Prevent scrolling on mobile when tapping the canvas
       if (event.type === "touchstart") {
@@ -238,7 +236,6 @@ const WebGLPaintSplatter = () => {
       AUTO_SPLATTER_INTERVAL
     );
 
-    // FIX 1 (cont.): Use getDrawingBufferSize in the resize handler as well
     const handleResize = debounce(() => {
       if (!currentMount || !rendererRef.current || !materialRef.current) return;
 
@@ -274,7 +271,6 @@ const WebGLPaintSplatter = () => {
     };
     animate();
 
-    // --- Cleanup ---
     return () => {
       cancelAnimationFrame(animationFrameId);
       clearInterval(autoSplatterInterval);
